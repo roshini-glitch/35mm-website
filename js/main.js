@@ -6,7 +6,8 @@
    ========================================================================== */
 const SITE = {
   name: '35mm Productions',
-  logo: 'media/logo-35mm.webp',     // Leave '' to use a text wordmark instead.
+  logo: 'media/logo-35mm-header.png',      // small logo, transparent background. Leave '' for a text wordmark.
+  logoLarge: 'media/logo-35mm-footer.png', // big footer logo, transparent background
   email: '35mmproduction.cc@gmail.com',
   phone: '+65 8925 8443',           // shown on the site
   whatsapp: '6589258443',           // digits only, with country code (used for wa.me links)
@@ -160,10 +161,12 @@ const setInert = on => ['#header', '#main', '.footer', '#mmenu', '.wa-float'].fo
 
 /* ---------- Site settings ---------- */
 function applySite() {
-  const logoImg = cls => `<img class="${cls}" src="${esc(SITE.logo)}" alt="${esc(SITE.name)}">`;
+  // Logo is wrapped in .logo-flow, which adds the colour flow + light sweep (see LOGO: COLOUR FLOW + LIGHT SWEEP in index.html).
+  // --logo tells the animation layers the logo's shape, so the effects stay inside the letters.
+  const logoImg = cls => `<span class="logo-flow" style="--logo:url('${esc(SITE.logo)}')"><img class="${cls}" src="${esc(SITE.logo)}" alt="${esc(SITE.name)}"></span>`;
   $('[data-brand]').innerHTML = SITE.logo ? logoImg('brand__img') : `${MARK}<span>35mm Productions</span>`;
   const fm = $('[data-footer-mark]');
-  if (SITE.logo && fm) fm.outerHTML = `<img class="footer__logo" src="${esc(SITE.logo)}" alt="${esc(SITE.name)}" loading="lazy" decoding="async">`;
+  if (SITE.logo && fm) fm.outerHTML = `<span class="footer__logo logo-flow" style="--logo:url('${esc(SITE.logoLarge || SITE.logo)}')"><img src="${esc(SITE.logoLarge || SITE.logo)}" alt="${esc(SITE.name)}" loading="lazy" decoding="async"></span>`;
 
   $$('[data-site="email"]').forEach(a => { a.textContent = SITE.email; a.href = 'mailto:' + SITE.email; });
   $$('[data-site="email-btn"]').forEach(a => { a.href = 'mailto:' + SITE.email; });

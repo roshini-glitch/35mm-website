@@ -432,6 +432,34 @@ html.is-locked{overflow:hidden}
 .footer{position:relative;background:#000;color:var(--muted);border-top:1px solid var(--line);padding:2rem 0 calc(5.5rem + env(safe-area-inset-bottom,0px));overflow:hidden}
 .footer__in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem 2rem;font-size:.85rem}
 .footer__logo{display:block;width:min(560px,80vw);height:auto;margin:clamp(2.5rem,6vw,4.5rem) 0 clamp(2rem,4vw,3rem) -12px}
+.footer__logo img{display:block;width:100%;height:auto}
+
+/* ===================== LOGO: COLOUR FLOW + LIGHT SWEEP =====================
+   The logo files have a transparent background, so the logo blends over photos.
+   ::before = colour flow  — orange/blue drift slowly through the "35mm" letters
+   ::after  = light sweep  — a soft beam of light glides across, then rests
+   Both layers are cut to the logo's shape (mask = the logo file in --logo), so
+   nothing shows outside the letters. "PRODUCTION" is left out of the colour flow.
+   Speed: colour 9s, sweep 5s (bigger = slower). Colour strength: opacity:.7 on ::before (1 = strongest). */
+.logo-flow{position:relative;display:inline-block;line-height:0;vertical-align:middle;isolation:isolate}
+.logo-flow.footer__logo{display:block}
+/* Soft dark glow around the letters keeps the logo readable over bright photos (no box) */
+.brand .logo-flow img{filter:drop-shadow(0 0 6px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(0,0,0,.35))}
+.logo-flow::before,.logo-flow::after{content:"";position:absolute;inset:0;pointer-events:none;
+  -webkit-mask:var(--logo) center/100% 100% no-repeat;mask:var(--logo) center/100% 100% no-repeat}
+.logo-flow::before{
+  background:linear-gradient(100deg,#ff4a12 0%,#ffa62b 12.5%,#18a8ff 25%,#5fd0ff 37.5%,#ff4a12 50%,#ffa62b 62.5%,#18a8ff 75%,#5fd0ff 87.5%,#ff4a12 100%);
+  background-size:200% 100%;mix-blend-mode:multiply;opacity:.7;animation:logoFlow 9s linear infinite;
+  -webkit-mask:var(--logo) center/100% 100% no-repeat,linear-gradient(#000 0 74%,transparent 79%);
+  -webkit-mask-composite:source-in;
+  mask:var(--logo) center/100% 100% no-repeat intersect,linear-gradient(#000 0 74%,transparent 79%)}
+.logo-flow::after{
+  background:linear-gradient(105deg,transparent 42%,rgba(255,240,220,.35) 47%,rgba(255,255,255,.95) 50%,rgba(255,240,220,.35) 53%,transparent 58%) no-repeat;
+  background-size:300% 100%;mix-blend-mode:overlay;
+  animation:logoSweep 5s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes logoFlow{from{background-position:0 0}to{background-position:-200% 0}}
+@keyframes logoSweep{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){.logo-flow::before,.logo-flow::after{animation:none;display:none}}
 .footer__mark{color:#fff;font-weight:600;font-size:clamp(3rem,15vw,13rem);letter-spacing:-.065em;line-height:.8;padding:clamp(2rem,6vw,4rem) 0 clamp(1.5rem,4vw,3rem)}
 .footer a:hover{color:#fff}
 .wa-float{position:fixed;right:clamp(1rem,2.5vw,1.75rem);bottom:calc(clamp(1rem,2.5vw,1.75rem) + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);transition:transform .3s var(--ease)}
