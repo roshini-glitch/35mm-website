@@ -1,0 +1,7 @@
+# Never serve hidden/system files, even if they get uploaded by accident.
+/.git/*      /404  404!
+/.git        /404  404!
+/.DS_Store   /404  404!
+/*/.DS_Store /404  404!
+/_headers    /404  404!
+/_redirects  /404  404!

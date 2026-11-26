@@ -1,0 +1,17 @@
+# Security headers for Netlify (applied automatically on every deploy).
+#
+# Content-Security-Policy = the list of places this site is allowed to load things from.
+# Anything not listed is blocked by the browser, which stops injected scripts and
+# rogue iframes even if someone manages to slip code onto the page.
+#
+# ⚠ Adding a new live-website preview or a new video platform? Add its address to
+#   frame-src below, or the browser will block it.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.instagram.com https://www.facebook.com https://player.vimeo.com https://aapixproduction.netlify.app https://browngirlbakes.netlify.app https://roshinikframes.netlify.app https://vanakkammakkalsfinaldraft.netlify.app; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
