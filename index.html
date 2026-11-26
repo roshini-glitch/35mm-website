@@ -20,6 +20,21 @@
 <title>35mm Productions — Creative &amp; Digital Production Studio, Singapore</title>
 <meta name="description" content="35mm Productions is a Singapore-based creative and digital production studio: photography, videography, commercial films, brand campaigns, post-production, website design, UI/UX and full-stack web development.">
 <meta name="theme-color" content="#000000">
+<!-- Link previews (WhatsApp, Instagram, LinkedIn, Facebook, X).
+     EDIT: once you know your live address, change "media/og-image.jpg" to the full link,
+     e.g. https://your-site.netlify.app/media/og-image.jpg — some apps only show the picture then. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="35mm Productions">
+<meta property="og:title" content="35mm Productions — Creative &amp; Digital Production Studio, Singapore">
+<meta property="og:description" content="Photography, videography, brand films and websites from a Singapore creative studio. Every frame tells a story.">
+<meta property="og:image" content="media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A couple in traditional Indian wedding attire looking at each other in soft sunlight">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="35mm Productions — Creative &amp; Digital Production Studio, Singapore">
+<meta name="twitter:description" content="Photography, videography, brand films and websites from a Singapore creative studio.">
+<meta name="twitter:image" content="media/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Crect x='14' y='20' width='36' height='24' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='22' y='27' width='20' height='10' fill='%23E4572E'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="media/full/wedding-06.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -335,6 +350,7 @@ html.is-locked{overflow:hidden}
 .browser__view{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a0a0b}
 .browser__frame{position:absolute;left:0;top:0;max-width:none;border:0;transform-origin:0 0;background:#fff;opacity:0;transition:opacity .6s}
 .browser.is-loaded .browser__frame{opacity:1}
+.browser__frame--shot{object-fit:cover;object-position:top center;background:#000}
 .browser__loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
 .browser__loading::before{content:"";position:absolute;width:38px;height:38px;margin-top:-70px;border-radius:50%;border:1px solid var(--line-2);border-top-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -823,7 +839,7 @@ const SLIDE_SECONDS = 7;
       cover (optional) → image path for the card; defaults to the first photo.
    ========================================================================== */
 const ALBUMS = [
-  { id: 'sound',    title: 'Brand Shoots',      cover: 'media/posters/brand-film-01.webp',
+  { id: 'sound',    title: 'Brand Shoots',      cover: 'media/brand-film-01.webp',
     blurb: 'Brand films and content for businesses: products, people and spaces in motion.' },
   { id: 'birthday', title: 'Event Coverage',    blurb: 'Birthdays, celebrations and private events: candid, colourful and full of life.' },
   { id: 'wedding',  title: 'Wedding Portraits', cover: 'media/thumb/wedding-06.webp',
@@ -835,7 +851,7 @@ const ALBUMS = [
 /* ==========================================================================
    4. GALLERY ITEMS — `album` = an ALBUMS id
       type 'image': src (full), thumb (grid), ratio, alt, fit:'contain' optional
-      type 'video': poster (optional), embed (Instagram/Facebook/YouTube/Vimeo) or video (mp4)
+      type 'video': poster (optional), embed (Instagram/Facebook/YouTube/Vimeo) or video (.webm or .mp4) + optional videoMp4 backup for older iPhones
    ========================================================================== */
 const GALLERY = [
   // Weddings
@@ -867,8 +883,8 @@ const GALLERY = [
   { album: 'stage', type: 'video', title: 'Production reel 03', poster: 'media/posters/stage-reel-03.webp', embed: 'https://www.instagram.com/reel/DaaJJMQJdqB/', ratio: '9/16', fit: 'contain' },
 
   // Brand Films
-  { album: 'sound', type: 'video', title: 'Showroom brand film', poster: 'media/posters/brand-film-01.webp', video: 'media/video/brand-film-01.webm', ratio: '16/9' },
-  { album: 'sound', type: 'video', title: 'Client story reel', poster: 'media/posters/brand-reel-01.webp', video: 'media/video/brand-reel-01.webm', ratio: '9/16' },
+  { album: 'sound', type: 'video', title: 'Showroom brand film', poster: 'media/brand-film-01.webp', embed: 'https://youtu.be/a4723K_n7Wc', ratio: '16/9' },
+  { album: 'sound', type: 'video', title: 'Client story reel', poster: 'media/brand-reel-01.webp', video: 'media/brand-reel-01.webm', videoMp4: 'media/brand-reel-01.mp4', ratio: '9/16' },
 
   // Fashion & Portrait
   { album: 'model', type: 'image', title: 'Blue hour', alt: 'Model in a denim jacket looking upward under blue light and geometric shadows', src: 'media/full/model-01.webp', thumb: 'media/thumb/model-01.webp', ratio: '2/3' },
@@ -895,7 +911,15 @@ const WEB_PROJECTS = [
     tags: ['Website design', 'UI/UX', 'Frontend'] },
   { name: 'Roshini K Frames', url: 'https://roshinikframes.netlify.app/',
     blurb: 'Portfolio website for photography, film and editing work: weddings, stage productions, brand films and model portraits.',
-    tags: ['Website design', 'UI/UX', 'Frontend'] }
+    tags: ['Website design', 'UI/UX', 'Frontend'] },
+  { name: 'Vanakkam Makkals', url: 'https://vanakkammakkalsfinaldraft.netlify.app/',
+    blurb: 'Website for a Singapore Indian and Hindu community initiative: who they are, event highlights and a Get Involved sign-up form.',
+    tags: ['Website design', 'UI/UX', 'Frontend'] },
+  // DesignMatch blocks being shown inside other sites, so screenshots are shown instead (shot / shotMobile).
+  { name: 'DesignMatch', url: 'https://designmatch-gehp.onrender.com/#/',
+    shot: 'media/web/designmatch-desktop.jpg', shotMobile: 'media/web/designmatch-mobile.jpg',
+    blurb: 'Web platform for Singapore homeowners to browse real renovation projects from verified interior designers, shortlist favourites and contact the designer directly.',
+    tags: ['Web app', 'UI/UX', 'Full-stack'] }
 ];
 
 
@@ -1175,11 +1199,22 @@ function initWeb() {
   const build = () => {
     $$('.browser__frame, .phone', view).forEach(n => n.remove());
     browser.classList.remove('is-loaded', 'is-active');
-    frame = document.createElement('iframe');
-    frame.className = 'browser__frame';
-    frame.title = WEB_PROJECTS[cur].name + ' — live preview';
-    frame.loading = 'lazy';
-    frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    const p = WEB_PROJECTS[cur];
+    const shot = device === 'mobile' ? (p.shotMobile || p.shot) : p.shot;
+    browser.classList.toggle('is-shot', !!shot);
+    if (shot) {
+      // Sites that block being shown inside other pages get a screenshot instead.
+      frame = document.createElement('img');
+      frame.className = 'browser__frame browser__frame--shot';
+      frame.alt = p.name + ' website, ' + device + ' view';
+      frame.decoding = 'async';
+    } else {
+      frame = document.createElement('iframe');
+      frame.className = 'browser__frame';
+      frame.title = p.name + ' — live preview';
+      frame.loading = 'lazy';
+      frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    }
     frame.addEventListener('load', () => browser.classList.add('is-loaded'));
     if (device === 'mobile') {
       const ph = document.createElement('div'); ph.className = 'phone';
@@ -1187,7 +1222,7 @@ function initWeb() {
       scr.appendChild(frame); ph.appendChild(scr); view.appendChild(ph);
     } else view.appendChild(frame);
     fit();
-    frame.src = WEB_PROJECTS[cur].url;
+    frame.src = shot || p.url;
   };
   const select = i => {
     cur = i;
@@ -1206,7 +1241,10 @@ function initWeb() {
     if (started) build();
   }));
   $('#browser-reload').addEventListener('click', () => { if (started) build(); });
-  const activate = () => browser.classList.add('is-active');
+  const activate = () => {
+    if (browser.classList.contains('is-shot')) window.open(WEB_PROJECTS[cur].url, '_blank', 'noopener');
+    else browser.classList.add('is-active');
+  };
   $('#browser-shield').addEventListener('click', activate);
   $('#browser-shield').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
   view.addEventListener('mouseleave', () => browser.classList.remove('is-active'));
@@ -1324,8 +1362,16 @@ function showLB(i) {
     el.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; el.allowFullscreen = true;
   } else if (it.type === 'video' && it.video) {
     el = document.createElement('video');
-    Object.assign(el, { src: it.video, controls: true, playsInline: true, autoplay: true, preload: 'auto' });
+    Object.assign(el, { controls: true, playsInline: true, autoplay: true, preload: 'auto' });
     if (it.poster) el.poster = it.poster;
+    // Each browser plays the first file it supports: .webm first, then .mp4 as a backup (older iPhones).
+    [it.video, it.videoMp4].filter(Boolean).forEach(src => {
+      const s = document.createElement('source');
+      s.src = src;
+      if (/\.webm$/i.test(src)) s.type = 'video/webm';
+      else if (/\.mp4$/i.test(src)) s.type = 'video/mp4';
+      el.appendChild(s);
+    });
   } else {
     el = new Image(); el.src = it.src || it.thumb; el.alt = it.alt || it.title || ''; el.decoding = 'async';
   }
