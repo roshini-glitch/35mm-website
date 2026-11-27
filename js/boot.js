@@ -1,1 +1,1 @@
-document.documentElement.className = 'js';
+document.documentElement.className = location.protocol === 'file:' ? 'js is-file' : 'js';

@@ -41,7 +41,24 @@
 <meta name="twitter:title" content="35mm Productions — Creative &amp; Digital Production Studio, Singapore">
 <meta name="twitter:description" content="Photography, videography, brand films and websites from a Singapore creative studio.">
 <meta name="twitter:image" content="media/og-image.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Crect x='14' y='20' width='36' height='24' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='22' y='27' width='20' height='10' fill='%23E4572E'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="media/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="media/icons/favicon-192.png">
+<link rel="apple-touch-icon" href="media/icons/apple-touch-icon.png">
+<!-- Business details for Google search (data only, not run as code). Add "url" and "logo" once the domain is known. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "35mm Productions",
+  "description": "Singapore-based creative and digital production studio: photography, videography, commercial films, brand campaigns, post-production, website design, UI/UX and full-stack web development.",
+  "email": "35mmproduction.cc@gmail.com",
+  "telephone": "+65 8925 8443",
+  "address": { "@type": "PostalAddress", "addressLocality": "Singapore", "addressCountry": "SG" },
+  "areaServed": { "@type": "Country", "name": "Singapore" },
+  "sameAs": ["https://www.linkedin.com/company/35mm-production/"],
+  "knowsAbout": ["Photography", "Videography", "Commercial films", "Brand campaigns", "Wedding photography", "Event coverage", "Video editing and colour grading", "Website design", "UI/UX design", "Web development"]
+}
+</script>
 <link rel="preload" as="image" href="media/full/wedding-06.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -460,6 +477,10 @@ html.is-locked{overflow:hidden}
 @keyframes logoFlow{from{background-position:0 0}to{background-position:-200% 0}}
 @keyframes logoSweep{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){.logo-flow::before,.logo-flow::after{animation:none;display:none}}
+/* Browsers refuse to use the logo as a mask when the page is opened straight from a file
+   (file://), which would show the effect as a coloured box. Skip the effect there. */
+.is-file .logo-flow::before,.is-file .logo-flow::after{display:none}
+.footer__logo:not([style])::before,.footer__logo:not([style])::after{display:none}
 .footer__mark{color:#fff;font-weight:600;font-size:clamp(3rem,15vw,13rem);letter-spacing:-.065em;line-height:.8;padding:clamp(2rem,6vw,4rem) 0 clamp(1.5rem,4vw,3rem)}
 .footer a:hover{color:#fff}
 .wa-float{position:fixed;right:clamp(1rem,2.5vw,1.75rem);bottom:calc(clamp(1rem,2.5vw,1.75rem) + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);transition:transform .3s var(--ease)}
@@ -504,6 +525,18 @@ html.is-locked{overflow:hidden}
   .cue{display:none}
 }
 @media (hover:none){.album__cover img{filter:none}}
+/* Phones and tablets: bigger tap areas (about 44px) without changing the look */
+@media (pointer:coarse){
+  .progress button{height:44px}
+  .info a,.socials a,.footer__in a,.web__live{position:relative}
+  .info a::after,.socials a::after,.footer__in a::after,.web__live::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+  .socials{gap:.9rem 1.6rem}
+}
+/* Phones: small labels a little larger so they read easily */
+@media (max-width:560px){
+  .label,.pillar__no,.web__no{font-size:.8rem}
+  .counter,.svc-col__head span,.svc-rows li span,.stack li,.code__name,.code__tag,.album__stack,.album__no,.web__tags span,.tile__tag,.browser__loading{font-size:.75rem}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}

@@ -1,17 +1,15 @@
 (() => {
 'use strict';
 
-/* ==========================================================================
-   1. SITE SETTINGS
-   ========================================================================== */
+
 const SITE = {
   name: '35mm Productions',
-  logo: 'media/logo-35mm-header.png',      // small logo, transparent background. Leave '' for a text wordmark.
-  logoLarge: 'media/logo-35mm-footer.png', // big footer logo, transparent background
+  logo: 'media/logo-35mm-header.png',      
+  logoLarge: 'media/logo-35mm-footer.png', 
   email: '35mmproduction.cc@gmail.com',
-  phone: '+65 8925 8443',           // shown on the site
-  whatsapp: '6589258443',           // digits only, with country code (used for wa.me links)
-  socials: [                        // Instagram / YouTube / Facebook are PLACEHOLDERS → add your links
+  phone: '+65 8925 8443',           
+  whatsapp: '6589258443',           
+  socials: [                       
     { label: 'Instagram', url: 'https://www.instagram.com/' },
     { label: 'YouTube',   url: 'https://www.youtube.com/' },
     { label: 'LinkedIn',  url: 'https://www.linkedin.com/company/35mm-production/' },
@@ -19,13 +17,7 @@ const SITE = {
   ]
 };
 
-/* ==========================================================================
-   2. HERO SLIDES — the cinematic banner
-      src    : full-screen background (landscape photos work best)
-      pos    : focal point of the background, e.g. '50% 35%'
-      album  : which album the "Open album" link opens
-      slivers: up to 3 photos shown as tall sliced panels across the banner
-   ========================================================================== */
+
 const HERO_SLIDES = [
   { album: 'wedding',  src: 'media/full/wedding-06.webp',  pos: '50% 40%',
     slivers: ['media/thumb/wedding-04.webp', 'media/thumb/wedding-08.webp', 'media/thumb/wedding-02.webp'] },
@@ -40,12 +32,9 @@ const HERO_SLIDES = [
 ];
 const SLIDE_SECONDS = 7;
 
-/* ==========================================================================
-   3. ALBUMS — each becomes a clickable project card.
-      cover (optional) → image path for the card; defaults to the first photo.
-   ========================================================================== */
+
 const ALBUMS = [
-  { id: 'sound',    title: 'Brand Shoots',      cover: 'media/brand-film-01.webp',
+  { id: 'sound',    title: 'Brand Shoots',      cover: 'media/brand-shoots-cover.webp',
     blurb: 'Brand films and content for businesses: products, people and spaces in motion.' },
   { id: 'birthday', title: 'Event Coverage',    blurb: 'Birthdays, celebrations and private events: candid, colourful and full of life.' },
   { id: 'wedding',  title: 'Wedding Portraits', cover: 'media/thumb/wedding-06.webp',
@@ -54,11 +43,7 @@ const ALBUMS = [
   { id: 'stage',    title: 'Stage Productions', blurb: 'Key art, posters and promo reels made to tell the story before the curtain rises.' }
 ];
 
-/* ==========================================================================
-   4. GALLERY ITEMS — `album` = an ALBUMS id
-      type 'image': src (full), thumb (grid), ratio, alt, fit:'contain' optional
-      type 'video': poster (optional), embed (Instagram/Facebook/YouTube/Vimeo) or video (.webm or .mp4) + optional videoMp4 backup for older iPhones
-   ========================================================================== */
+
 const GALLERY = [
   // Weddings
   { album: 'wedding', type: 'image', title: 'The rings', alt: 'Couple smiling and showing their rings on a sunny lawn', src: 'media/full/wedding-01.webp', thumb: 'media/thumb/wedding-01.webp', ratio: '3/2' },
@@ -72,6 +57,7 @@ const GALLERY = [
   { album: 'wedding', type: 'image', title: 'Portrait in pink', alt: 'Portrait of the bride in an ivory lehenga with a pink dupatta', src: 'media/full/wedding-09.webp', thumb: 'media/thumb/wedding-09.webp', ratio: '2/3' },
 
   // Celebrations
+  { album: 'birthday', type: 'video', title: 'Vihaan’s 2nd birthday', poster: 'media/event-birthday-01.jpg', video: 'media/event-birthday-01.mp4', ratio: '16/9' },
   { album: 'birthday', type: 'image', title: 'Carnival setup', alt: 'Carnival-themed birthday backdrop with balloons, carousel and Ferris wheel cut-outs and a glowing number 2', src: 'media/full/birthday-01.webp', thumb: 'media/thumb/birthday-01.webp', ratio: '3/2' },
   { album: 'birthday', type: 'image', title: 'A playful hello', alt: 'Smiling man holding hands with a little girl at the party', src: 'media/full/birthday-02.webp', thumb: 'media/thumb/birthday-02.webp', ratio: '3/2' },
   { album: 'birthday', type: 'image', title: 'Meeting friends', alt: 'Guests chatting while holding a toddler in a white jacket and a baby in a green cap', src: 'media/full/birthday-03.webp', thumb: 'media/thumb/birthday-03.webp', ratio: '3/2' },
@@ -105,9 +91,7 @@ const GALLERY = [
   { album: 'model', type: 'image', title: 'Night shooter', alt: 'Model in a denim jacket holding a camera on a lit bridge at night', src: 'media/full/model-10.webp', thumb: 'media/thumb/model-10.webp', ratio: '9/16' }
 ];
 
-/* ==========================================================================
-   5. WEBSITES — live projects shown in the interactive browser window
-   ========================================================================== */
+
 const WEB_PROJECTS = [
   { name: 'AAPIX Production', url: 'https://aapixproduction.netlify.app/',
     blurb: 'Portfolio website for a film and photography studio: commercials, brand campaigns, short films and portraits.',
@@ -129,13 +113,9 @@ const WEB_PROJECTS = [
 ];
 
 
-/* ==========================================================================
-   Everything below runs the site — no editing needed.
-   ========================================================================== */
 const $  = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 const pad = n => String(n).padStart(2, '0');
-// Only allow normal web / email links (blocks javascript: and other tricks).
 const safeUrl = u => { try { const x = new URL(u); return ['https:', 'http:', 'mailto:'].includes(x.protocol) ? x.href : '#'; } catch (e) { return '#'; } };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -159,14 +139,22 @@ function countText(id) {
 const lock = on => document.documentElement.classList.toggle('is-locked', on);
 const setInert = on => ['#header', '#main', '.footer', '#mmenu', '.wa-float'].forEach(s => { const el = $(s); if (el) el.toggleAttribute('inert', on); });
 
-/* ---------- Site settings ---------- */
+
 function applySite() {
-  // Logo is wrapped in .logo-flow, which adds the colour flow + light sweep (see LOGO: COLOUR FLOW + LIGHT SWEEP in index.html).
-  // --logo tells the animation layers the logo's shape, so the effects stay inside the letters.
+  
   const logoImg = cls => `<span class="logo-flow" style="--logo:url('${esc(SITE.logo)}')"><img class="${cls}" src="${esc(SITE.logo)}" alt="${esc(SITE.name)}"></span>`;
   $('[data-brand]').innerHTML = SITE.logo ? logoImg('brand__img') : `${MARK}<span>35mm Productions</span>`;
   const fm = $('[data-footer-mark]');
-  if (SITE.logo && fm) fm.outerHTML = `<span class="footer__logo logo-flow" style="--logo:url('${esc(SITE.logoLarge || SITE.logo)}')"><img src="${esc(SITE.logoLarge || SITE.logo)}" alt="${esc(SITE.name)}" loading="lazy" decoding="async"></span>`;
+  if (SITE.logo && fm) {
+    const big = SITE.logoLarge || SITE.logo;
+    fm.outerHTML = `<span class="footer__logo logo-flow"><img src="${esc(big)}" alt="${esc(SITE.name)}" loading="lazy" decoding="async"></span>`;
+    // Only fetch the large logo for the animation when the footer is near, so phones don't download it on first load.
+    const fl = $('.footer__logo'), arm = () => fl.style.setProperty('--logo', `url('${big}')`);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { arm(); io.disconnect(); } }, { rootMargin: '600px 0px' });
+      io.observe(fl);
+    } else arm();
+  }
 
   $$('[data-site="email"]').forEach(a => { a.textContent = SITE.email; a.href = 'mailto:' + SITE.email; });
   $$('[data-site="email-btn"]').forEach(a => { a.href = 'mailto:' + SITE.email; });
@@ -184,7 +172,6 @@ function applySite() {
   });
 }
 
-/* ---------- Intro ---------- */
 function initIntro() {
   const intro = $('.intro');
   const done = () => document.body.classList.add('is-loaded');
@@ -197,7 +184,6 @@ function initIntro() {
   }));
 }
 
-/* ---------- Hero slideshow ---------- */
 const SLICES = [
   { t: 18, h: 4,   dx: '-2vw' },
   { t: 47, h: 1.4, dx: '3.5vw', fx: 'c' },
@@ -250,13 +236,12 @@ function initHero() {
   document.addEventListener('visibilitychange', schedule);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; schedule(); }, { threshold: .2 }).observe(hero);
 
-  // touch swipe
+
   let sx = 0, sy = 0;
   hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   hero.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
 
-  // pointer parallax for slivers and flares
-  // drifting light source for the lens flare
+
   const optics = $('#optics');
   if (optics && !RM) {
     let px = 0, py = 0, sx = 0, sy = 0;
@@ -288,7 +273,6 @@ function initHero() {
   go(0);
 }
 
-/* ---------- Header + mobile menu ---------- */
 function initHeader() {
   const header = $('#header');
   const links = $$('[data-nav]');
@@ -313,16 +297,14 @@ function initHeader() {
   addEventListener('resize', () => { if (innerWidth > 820 && menu.classList.contains('is-open')) set(false); });
 }
 
-/* ---------- Code windows: number lines for the typing reveal ---------- */
 function initCode() {
   $$('[data-code] code').forEach(code => {
     code.innerHTML = code.innerHTML.split('\n').map((l, i) => `<span class="ln" style="--l:${i}">${l || ' '}</span>`).join('');
   });
 }
 
-/* ---------- Smooth scrolling (mouse wheel / trackpad on desktop) ---------- */
 function initSmoothScroll() {
-  if (RM || !FINE) return;                       // phones & reduced-motion keep native scrolling
+  if (RM || !FINE) return;                       
   const html = document.documentElement;
   html.style.scrollBehavior = 'auto';
   const EASE = 0.085;
@@ -353,7 +335,6 @@ function initSmoothScroll() {
     target = Math.max(0, Math.min(max(), target + e.deltaY * unit));
     run();
   }, { passive: false });
-  // keyboard, scrollbar dragging etc. → stay in sync
   addEventListener('scroll', () => { if (!running) { target = current = scrollY; } }, { passive: true });
   // in-page links glide with the same easing
   document.addEventListener('click', e => {
@@ -371,7 +352,6 @@ function initSmoothScroll() {
   });
 }
 
-/* ---------- Reveal on scroll ---------- */
 function initReveal() {
   $$('[data-stagger]').forEach(g => Array.from(g.children).forEach((c, i) => { c.setAttribute('data-reveal', ''); c.style.setProperty('--rd', (i * 0.09).toFixed(2) + 's'); }));
   const els = $$('[data-reveal], [data-code]');
@@ -380,12 +360,12 @@ function initReveal() {
   els.forEach(e => io.observe(e));
 }
 
-/* ---------- Websites: live browser window ---------- */
 function initWeb() {
   const list = $('#web-list'), browser = $('#browser'), view = $('#browser-view');
   if (!list || !WEB_PROJECTS.length) return;
   const DESK = { w: 1440, h: 900 }, PHONE = { w: 390, h: 844 };
   let cur = 0, device = 'desktop', started = false, frame = null;
+  const NARROW = matchMedia('(max-width: 600px)');
 
   list.innerHTML = WEB_PROJECTS.map((p, i) => `<button type="button" class="web__item" data-i="${i}" aria-pressed="false">
       <span class="web__no">${pad(i + 1)}</span>
@@ -413,7 +393,6 @@ function initWeb() {
     const shot = device === 'mobile' ? (p.shotMobile || p.shot) : p.shot;
     browser.classList.toggle('is-shot', !!shot);
     if (shot) {
-      // Sites that block being shown inside other pages get a screenshot instead.
       frame = document.createElement('img');
       frame.className = 'browser__frame browser__frame--shot';
       frame.alt = p.name + ' website, ' + device + ' view';
@@ -447,7 +426,7 @@ function initWeb() {
     device = b.dataset.device;
     $$('[data-device]').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
     browser.classList.toggle('is-mobile', device === 'mobile');
-    view.style.aspectRatio = device === 'mobile' ? '16/12' : '';
+    view.style.aspectRatio = device === 'mobile' ? (NARROW.matches ? '2/3' : '16/12') : '';
     if (started) build();
   }));
   $('#browser-reload').addEventListener('click', () => { if (started) build(); });
@@ -461,6 +440,8 @@ function initWeb() {
   addEventListener('resize', fit);
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(view);
 
+  // On phones, start on the Mobile view so the preview is readable.
+  if (NARROW.matches) $('[data-device="mobile"]').click();
   select(0);
   const start = () => { if (!started) { started = true; build(); } };
   if ('IntersectionObserver' in window) {
@@ -469,7 +450,6 @@ function initWeb() {
   } else start();
 }
 
-/* ---------- Album cards ---------- */
 function initAlbums() {
   $('#albums').innerHTML = ALBUM_LIST.map((a, n) => {
     const src = coverSrc(a);
@@ -483,7 +463,6 @@ function initAlbums() {
   $('#albums').addEventListener('click', e => { const b = e.target.closest('[data-album]'); if (b) openAlbum(b.dataset.album); });
 }
 
-/* ---------- Album sheet ---------- */
 const S = { root: null, id: null, opener: null };
 function renderAlbum(id) {
   const a = albumById(id); if (!a) return false;
@@ -545,7 +524,6 @@ function initSheet() {
   if (m && albumById(m[1])) { history.replaceState({ album: m[1] }, '', location.hash); openAlbum(m[1], false); }
 }
 
-/* ---------- Lightbox ---------- */
 const L = { open: false, list: [], i: 0, opener: null };
 function toEmbed(url) {
   try {
@@ -630,7 +608,6 @@ function initLB() {
   }, { passive: true });
 }
 
-/* ---------- Boot ---------- */
 [applySite, initIntro, initHero, initHeader, initCode, initAlbums, initWeb, initSmoothScroll, initSheet, initLB, initReveal]
   .forEach(fn => { try { fn(); } catch (err) { console.error('[35mm]', fn.name, err); } });
 })();
