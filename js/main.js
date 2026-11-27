@@ -37,6 +37,11 @@ const ALBUMS = [
   { id: 'sound',    title: 'Brand Shoots',      cover: 'media/brand-shoots-cover.webp',
     blurb: 'Brand films and content for businesses: products, people and spaces in motion.' },
   { id: 'birthday', title: 'Event Coverage',    cover: 'media/thumb/birthday-01.webp',
+    // Stories group this album into separate events. Give each item a matching story: '...'.
+    stories: [
+      { id: 'birthdays', kind: 'Private events',  title: 'Birthday celebrations', note: 'From a second birthday carnival to a seventieth in silver and gold: every age, every guest, every moment.' },
+      { id: 'outreach', kind: 'Community event', title: 'Community outreach',      note: 'A talk on family and community, and the full room that came for it.' }
+    ],
     blurb: 'Birthdays, celebrations and private events: candid, colourful and full of life.' },
   { id: 'wedding',  title: 'Wedding Portraits', cover: 'media/thumb/wedding-06.webp',
     blurb: 'Vows, rituals and the quiet moments in between, captured with patience and light.' },
@@ -58,14 +63,18 @@ const GALLERY = [
   { album: 'wedding', type: 'image', title: 'Portrait in pink', alt: 'Portrait of the bride in an ivory lehenga with a pink dupatta', src: 'media/full/wedding-09.webp', thumb: 'media/thumb/wedding-09.webp', ratio: '2/3' },
 
   // Celebrations
-  { album: 'birthday', type: 'video', title: 'Vihaan’s 2nd birthday', poster: 'media/event-birthday-01.jpg', video: 'media/event-birthday-01.mp4', ratio: '16/9' },
-  { album: 'birthday', type: 'image', title: 'Carnival setup', alt: 'Carnival-themed birthday backdrop with balloons, carousel and Ferris wheel cut-outs and a glowing number 2', src: 'media/full/birthday-01.webp', thumb: 'media/thumb/birthday-01.webp', ratio: '3/2' },
-  { album: 'birthday', type: 'image', title: 'A playful hello', alt: 'Smiling man holding hands with a little girl at the party', src: 'media/full/birthday-02.webp', thumb: 'media/thumb/birthday-02.webp', ratio: '3/2' },
-  { album: 'birthday', type: 'image', title: 'Meeting friends', alt: 'Guests chatting while holding a toddler in a white jacket and a baby in a green cap', src: 'media/full/birthday-03.webp', thumb: 'media/thumb/birthday-03.webp', ratio: '3/2' },
-  { album: 'birthday', type: 'image', title: 'Curious eyes', alt: 'Toddler in a white jacket looking around the room', src: 'media/full/birthday-04.webp', thumb: 'media/thumb/birthday-04.webp', ratio: '3/2' },
-  { album: 'birthday', type: 'image', title: 'Through the window', alt: 'Family smiling through a door window as a little girl eats a cupcake', src: 'media/full/birthday-05.webp', thumb: 'media/thumb/birthday-05.webp', ratio: '3/2' },
-  { album: 'birthday', type: 'image', title: 'First bites', alt: 'Little girl in a pink dress and headband watching a spoonful of food', src: 'media/full/birthday-06.webp', thumb: 'media/thumb/birthday-06.webp', ratio: '3/2' },
-  { album: 'birthday', type: 'image', title: 'The feast', alt: 'Rice and curry in serving trays at the party buffet', src: 'media/full/birthday-07.webp', thumb: 'media/thumb/birthday-07.webp', ratio: '3/2' },
+  { album: 'birthday', story: 'birthdays', type: 'video', title: 'A carnival 2nd birthday', poster: 'media/event-birthday-01.jpg', video: 'media/event-birthday-01.mp4', ratio: '16/9' },
+  { album: 'birthday', story: 'birthdays', type: 'image', title: 'Carnival setup', alt: 'Carnival-themed birthday backdrop with balloons, carousel and Ferris wheel cut-outs and a glowing number 2', src: 'media/full/birthday-01.webp', thumb: 'media/thumb/birthday-01.webp', ratio: '3/2' },
+  { album: 'birthday', story: 'birthdays', type: 'image', title: 'A playful hello', alt: 'Smiling man holding hands with a little girl at the party', src: 'media/full/birthday-02.webp', thumb: 'media/thumb/birthday-02.webp', ratio: '3/2' },
+  { album: 'birthday', story: 'birthdays', type: 'image', title: 'Meeting friends', alt: 'Guests chatting while holding a toddler in a white jacket and a baby in a green cap', src: 'media/full/birthday-03.webp', thumb: 'media/thumb/birthday-03.webp', ratio: '3/2' },
+  { album: 'birthday', story: 'birthdays', type: 'image', title: 'Curious eyes', alt: 'Toddler in a white jacket looking around the room', src: 'media/full/birthday-04.webp', thumb: 'media/thumb/birthday-04.webp', ratio: '3/2' },
+  { album: 'birthday', story: 'birthdays', type: 'image', title: 'Through the window', alt: 'Family smiling through a door window as a little girl eats a cupcake', src: 'media/full/birthday-05.webp', thumb: 'media/thumb/birthday-05.webp', ratio: '3/2' },
+  { album: 'birthday', story: 'birthdays', type: 'image', title: 'First bites', alt: 'Little girl in a pink dress and headband watching a spoonful of food', src: 'media/full/birthday-06.webp', thumb: 'media/thumb/birthday-06.webp', ratio: '3/2' },
+  { album: 'birthday', story: 'birthdays', type: 'image', title: 'The feast', alt: 'Rice and curry in serving trays at the party buffet', src: 'media/full/birthday-07.webp', thumb: 'media/thumb/birthday-07.webp', ratio: '3/2' },
+  { album: 'birthday', story: 'birthdays', type: 'video', title: 'A 70th in silver and gold', poster: 'media/event-birthday-02.jpg', video: 'media/event-birthday-02.mp4', ratio: '16/9', wideRatio: '2.06/1' },
+  { album: 'birthday', story: 'outreach', type: 'image', title: 'Speaking on family', alt: 'Speaker in a saree holding a microphone beside a slide reading Types of Family Structures', src: 'media/full/outreach-01.jpg', thumb: 'media/thumb/outreach-01.jpg', ratio: '3/2' },
+  { album: 'birthday', story: 'outreach', type: 'image', title: 'A full room', alt: 'Group photo of attendees seated at round tables under colourful tinsel decorations', src: 'media/full/outreach-02.jpg', thumb: 'media/thumb/outreach-02.jpg', ratio: '3/2' },
+  { album: 'birthday', story: 'outreach', type: 'image', title: 'Hands at work', alt: 'Close-up over the shoulder of an attendee sketching boxes in pencil on paper at a red-covered table', src: 'media/full/outreach-03.jpg', thumb: 'media/thumb/outreach-03.jpg', ratio: '3/2' },
 
   // Stage Productions
   { album: 'stage', type: 'image', title: 'Teaser poster', alt: 'Oh Kadhal Kayalvizhi teaser poster with the lead holding a clapperboard against a painted sky', src: 'media/full/stage-poster-01.webp', thumb: 'media/thumb/stage-poster-01.webp', ratio: '4/5', fit: 'contain' },
@@ -132,6 +141,12 @@ const coverSrc = a => a.cover || ((itemsOf(a.id).find(it => it.thumb || it.src |
 const host = u => { try { return new URL(u).hostname.replace(/^(www|m)\./, ''); } catch (e) { return ''; } };
 const platform = u => /instagram\.com$/.test(host(u)) ? 'Instagram' : /(facebook\.com|fb\.watch)$/.test(host(u)) ? 'Facebook' : /youtu/.test(host(u)) ? 'YouTube' : /vimeo/.test(host(u)) ? 'Vimeo' : 'Film';
 const isSocial = u => ['Instagram', 'Facebook'].includes(platform(u));
+// Items in story order (stories first, then anything without a story), so the viewer follows the page.
+function orderedItems(id) {
+  const a = ALBUMS.find(x => x.id === id), list = itemsOf(id);
+  if (!a || !a.stories) return list;
+  return a.stories.flatMap(st => list.filter(it => it.story === st.id)).concat(list.filter(it => !a.stories.some(st => st.id === it.story)));
+}
 function countText(id) {
   const list = itemsOf(id);
   const p = list.filter(i => i.type === 'image').length, v = list.length - p;
@@ -454,20 +469,25 @@ function initWeb() {
 function initAlbums() {
   $('#albums').innerHTML = ALBUM_LIST.map((a, n) => {
     const src = coverSrc(a);
-    const cover = src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">` : `<span class="blank"><span class="blank__ring">${PLAY}</span></span>`;
+    // Covers load straight away (low priority) so none of them pops in late; they fade in once ready.
+    const cover = src ? `<img src="${esc(src)}" alt="" fetchpriority="low" decoding="async">` : `<span class="blank"><span class="blank__ring">${PLAY}</span></span>`;
     return `<button class="album" type="button" data-album="${esc(a.id)}" data-reveal style="--rd:${(n * 0.09).toFixed(2)}s" aria-label="Open ${esc(a.title)} album, ${esc(countText(a.id))}">
       <span class="album__cover">${cover}<span class="album__open">Open →</span><span class="album__stack">${esc(countText(a.id))}</span></span>
       <span class="album__meta"><span class="album__title">${esc(a.title)}</span><span class="album__no">${pad(n + 1)}</span></span>
       <span class="album__blurb">${esc(a.blurb)}</span>
     </button>`;
   }).join('');
+  $$('.album__cover img').forEach(img => {
+    const done = () => img.classList.add('is-ready');
+    if (img.complete) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
+  });
   $('#albums').addEventListener('click', e => { const b = e.target.closest('[data-album]'); if (b) openAlbum(b.dataset.album); });
 }
 
 const S = { root: null, id: null, opener: null };
 function renderAlbum(id) {
   const a = albumById(id); if (!a) return false;
-  const list = itemsOf(id), n = ALBUM_LIST.indexOf(a);
+  const list = orderedItems(id), n = ALBUM_LIST.indexOf(a);
   S.id = id;
   $('#sheet-crumb').textContent = a.title;
   $('#sheet-no').textContent = `Project ${pad(n + 1)} / ${pad(ALBUM_LIST.length)}`;
@@ -477,15 +497,43 @@ function renderAlbum(id) {
   const next = ALBUM_LIST[(n + 1) % ALBUM_LIST.length];
   $('#sheet-next-title').textContent = next.title + ' →';
   $('#sheet-next').dataset.album = next.id;
-  $('#sheet-grid').innerHTML = list.map((it, i) => {
-    const ratio = it.ratio || (it.type === 'video' ? '9/16' : '3/2');
+  const tile = (it, i, wide, paired) => {
+    const ratio = wide ? (paired ? '16/10' : (it.wideRatio || '16/9')) : (it.ratio || (it.type === 'video' ? '9/16' : '3/2'));
     const isVid = it.type === 'video';
     const src = isVid ? it.poster : (it.thumb || it.src);
     const media = src ? `<img src="${esc(src)}" alt="${esc(it.alt || it.title || '')}" loading="lazy" decoding="async">` : `<span class="blank"></span>`;
-    return `<button class="tile${it.fit === 'contain' ? ' is-contain' : ''}" type="button" data-i="${i}" style="aspect-ratio:${esc(ratio)}" aria-label="${esc((it.title || 'Item') + (isVid ? ', play film' : ', view photo'))}">
-      ${media}${isVid ? `<span class="tile__tag">${esc(platform(it.embed || ''))}</span><span class="tile__play"><span>${PLAY}</span></span>` : ''}
+    return `<button class="tile${it.fit === 'contain' ? ' is-contain' : ''}${wide ? ' tile--wide' : ''}" type="button" data-i="${i}" style="aspect-ratio:${esc(ratio)}" aria-label="${esc((it.title || 'Item') + (isVid ? ', play film' : ', view photo'))}">
+      ${media}${isVid ? `<span class="tile__tag">${esc(platform(it.embed || ''))}</span><span class="tile__play"><span>${PLAY}</span></span>` : ''}${wide && it.title ? `<span class="tile__cap">${esc(it.title)}</span>` : ''}
     </button>`;
-  }).join('');
+  };
+  const grid = $('#sheet-grid'), nav = $('#sheet-stories');
+  const stories = (a.stories || []).filter(st => list.some(it => it.story === st.id));
+  if (stories.length > 1) {
+    // Event stories: each event gets its own chapter, with its film shown wide and its photos below.
+    grid.className = 'stories';
+    let k = 0;
+    grid.innerHTML = stories.map((st, n) => {
+      const its = list.filter(it => it.story === st.id), base = k; k += its.length;
+      const films = its.filter(it => it.type === 'video'), photos = its.filter(it => it.type !== 'video');
+      const p = photos.length, v = films.length;
+      const count = [v && `${v} ${v === 1 ? 'film' : 'films'}`, p && `${p} ${p === 1 ? 'photo' : 'photos'}`].filter(Boolean).join(' · ');
+      return `<section class="story" id="story-${esc(st.id)}" aria-labelledby="story-${esc(st.id)}-t">
+        <header class="story__head">
+          <span class="story__no">${pad(n + 1)}</span>
+          <div><span class="label">${esc(st.kind || 'Event')}</span><h3 class="story__title" id="story-${esc(st.id)}-t">${esc(st.title)}</h3>${st.note ? `<p class="story__note">${esc(st.note)}</p>` : ''}</div>
+          <span class="story__count">${count}</span>
+        </header>
+        ${films.length ? `<div class="story__films${films.length > 1 ? ' is-pair' : ''}">${films.map(it => tile(it, base + its.indexOf(it), true, films.length > 1)).join('')}</div>` : ''}
+        ${p ? `<div class="masonry story__grid${p < 3 ? ' is-few' : ''}">${photos.map(it => tile(it, base + its.indexOf(it), false)).join('')}</div>` : ''}
+      </section>`;
+    }).join('');
+    nav.innerHTML = `<span class="stories__lead">${stories.length} events</span>` + stories.map(st => `<button type="button" data-story="${esc(st.id)}">${esc(st.title)}</button>`).join('');
+    nav.hidden = false;
+  } else {
+    grid.className = 'masonry';
+    grid.innerHTML = list.map((it, i) => tile(it, i, false)).join('');
+    nav.hidden = true; nav.innerHTML = '';
+  }
   S.root.scrollTop = 0;
   return true;
 }
@@ -514,7 +562,13 @@ function initSheet() {
   $('#sheet-close').addEventListener('click', closeAlbum);
   $('[data-sheet-back]').addEventListener('click', closeAlbum);
   $('#sheet-next').addEventListener('click', e => { const id = e.currentTarget.dataset.album; renderAlbum(id); history.replaceState({ album: id }, '', '#album-' + id); });
-  $('#sheet-grid').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) openLB(itemsOf(S.id), +t.dataset.i, t); });
+  $('#sheet-grid').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) openLB(orderedItems(S.id), +t.dataset.i, t); });
+  $('#sheet-stories').addEventListener('click', e => {
+    const b = e.target.closest('[data-story]'); if (!b) return;
+    const sec = $('#story-' + b.dataset.story); if (!sec) return;
+    const top = sec.getBoundingClientRect().top - S.root.getBoundingClientRect().top + S.root.scrollTop - 130;
+    S.root.scrollTo({ top, behavior: RM ? 'auto' : 'smooth' });
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape' && S.root.classList.contains('is-open') && !L.open) closeAlbum(); });
   addEventListener('popstate', () => {
     if (L.open) closeLB();
@@ -568,7 +622,8 @@ function showLB(i) {
   $('#lb-title').textContent = it.title || '';
   $('#lb-count').textContent = `${pad(L.i + 1)} / ${pad(n)}`;
   const a = albumById(it.album);
-  $('#lb-album').textContent = a ? a.title : '';
+  const st = a && a.stories && a.stories.find(x => x.id === it.story);
+  $('#lb-album').textContent = a ? a.title + (st ? ' · ' + st.title : '') : '';
   [1, -1].forEach(s => { const nb = L.list[(L.i + s + n) % n]; if (nb && nb.src) { const im = new Image(); im.src = nb.src; } });
 }
 function openLB(list, i, opener) {
