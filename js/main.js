@@ -36,7 +36,8 @@ const SLIDE_SECONDS = 7;
 const ALBUMS = [
   { id: 'sound',    title: 'Brand Shoots',      cover: 'media/brand-shoots-cover.webp',
     blurb: 'Brand films and content for businesses: products, people and spaces in motion.' },
-  { id: 'birthday', title: 'Event Coverage',    blurb: 'Birthdays, celebrations and private events: candid, colourful and full of life.' },
+  { id: 'birthday', title: 'Event Coverage',    cover: 'media/thumb/birthday-01.webp',
+    blurb: 'Birthdays, celebrations and private events: candid, colourful and full of life.' },
   { id: 'wedding',  title: 'Wedding Portraits', cover: 'media/thumb/wedding-06.webp',
     blurb: 'Vows, rituals and the quiet moments in between, captured with patience and light.' },
   { id: 'model',    title: 'Model Shoots',      blurb: 'Portrait and fashion work built on deliberate light, styling and form.' },
