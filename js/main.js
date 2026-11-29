@@ -40,9 +40,10 @@ const ALBUMS = [
     // Stories group this album into separate events. Give each item a matching story: '...'.
     stories: [
       { id: 'birthdays', kind: 'Private events',  title: 'Birthday celebrations', note: 'From a second birthday carnival to a seventieth in silver and gold: every age, every guest, every moment.' },
-      { id: 'outreach', kind: 'Community event', title: 'Community outreach',      note: 'A talk on family and community, and the full room that came for it.' }
+      { id: 'outreach', kind: 'Community event', title: 'Community outreach',      note: 'A talk on family and community, and the full room that came for it.' },
+      { id: 'rom', kind: 'Solemnisation', title: 'ROM ceremony', note: 'An intimate registry-of-marriage morning: the details, the embraces and two families with rings to show.' }
     ],
-    blurb: 'Birthdays, celebrations and private events: candid, colourful and full of life.' },
+    blurb: 'Birthdays, solemnisations and community events: candid, colourful and full of life.' },
   { id: 'wedding',  title: 'Wedding Portraits', cover: 'media/thumb/wedding-06.webp',
     blurb: 'Vows, rituals and the quiet moments in between, captured with patience and light.' },
   { id: 'model',    title: 'Model Shoots',      blurb: 'Portrait and fashion work built on deliberate light, styling and form.' },
@@ -79,6 +80,11 @@ const GALLERY = [
   { album: 'birthday', story: 'outreach', type: 'image', title: 'Speaking on family', alt: 'Speaker in a saree holding a microphone beside a slide reading Types of Family Structures', src: 'media/full/outreach-01.jpg', thumb: 'media/thumb/outreach-01.jpg', ratio: '3/2' },
   { album: 'birthday', story: 'outreach', type: 'image', title: 'A full room', alt: 'Group photo of attendees seated at round tables under colourful tinsel decorations', src: 'media/full/outreach-02.jpg', thumb: 'media/thumb/outreach-02.jpg', ratio: '3/2' },
   { album: 'birthday', story: 'outreach', type: 'image', title: 'Hands at work', alt: 'Close-up over the shoulder of an attendee sketching boxes in pencil on paper at a red-covered table', src: 'media/full/outreach-03.jpg', thumb: 'media/thumb/outreach-03.jpg', ratio: '3/2' },
+  { album: 'birthday', story: 'rom', type: 'image', title: 'Lit up for the day', alt: "Lightbox sign spelling out the couple's wedding hashtag beside pink roses", src: 'media/full/rom-01.jpg', thumb: 'media/thumb/rom-01.jpg', ratio: '3/2' },
+  { album: 'birthday', story: 'rom', type: 'image', title: 'Gold on velvet', alt: "Close-up of an ornate gold choker and earrings resting on black velvet", src: 'media/full/rom-02.jpg', thumb: 'media/thumb/rom-02.jpg', ratio: '2/3' },
+  { album: 'birthday', story: 'rom', type: 'image', title: 'The welcome table', alt: "Illustrated couple's sign with two cookie characters among wrapped gifts and jewellery boxes", src: 'media/full/rom-03.jpg', thumb: 'media/thumb/rom-03.jpg', ratio: '3/2' },
+  { album: 'birthday', story: 'rom', type: 'image', title: 'The big hug', alt: "Groom in a floral kurta embracing a laughing friend as relatives cheer behind them", src: 'media/full/rom-04.jpg', thumb: 'media/thumb/rom-04.jpg', ratio: '3/2' },
+  { album: 'birthday', story: 'rom', type: 'image', title: 'Rings to show', alt: "Couple and parents smiling and holding up their hands to show the new rings", src: 'media/full/rom-05.jpg', thumb: 'media/thumb/rom-05.jpg', ratio: '3/2' },
 
   // Stage Productions
   { album: 'stage', type: 'image', title: 'Teaser poster', alt: 'Oh Kadhal Kayalvizhi teaser poster with the lead holding a clapperboard against a painted sky', src: 'media/full/stage-poster-01.webp', thumb: 'media/thumb/stage-poster-01.webp', ratio: '4/5', fit: 'contain' },
